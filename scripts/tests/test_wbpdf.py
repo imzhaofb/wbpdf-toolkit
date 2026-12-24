@@ -245,7 +245,7 @@ def main():
     import csv as _csv
     from wbpdf.audit import audit_pdf
 
-    LIB = os.environ.get("WBPDF_TEST_LIB_DIR", os.path.join(ROOT, "std_tables"))
+    LIB = os.environ.get("WBPDF_TEST_LIB_DIR", os.path.join(ROOT, "tables"))
     DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
     AUDIT_CASES = [
         ("GBT 1173_2013_铸造铝合金.pdf", "有色_GBT1173.csv", "glyph_dict_fz_1173.json"),
@@ -260,7 +260,7 @@ def main():
             "力学出处", ["牌号", "工艺状态", "规格"], "Rm_min",
             dict_path=os.path.join(DATA_DIR, gd_name) if gd_name else None,
         ))
-    check("有色合金库 294/294 逐行原页审计",
+    check("示例库 294/294 逐行原页审计",
           sum(r.stats["total"] for r in audited) == 294
           and sum(r.stats["hit"] for r in audited) == 294
           and sum(r.stats["miss"] for r in audited) == 0,
