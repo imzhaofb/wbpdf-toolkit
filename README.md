@@ -19,7 +19,7 @@
 要求 Python 3.10+（`rag` 检索链要求 3.11+ 与 Java 11+）。
 
 ```bash
-git clone https://github.com/<owner>/wbpdf-toolkit.git
+git clone https://github.com/imzhaofb/wbpdf-toolkit.git
 cd wbpdf-toolkit/scripts
 python -m pip install -r requirements.txt
 ```
