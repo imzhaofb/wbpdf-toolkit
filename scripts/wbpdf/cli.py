@@ -836,7 +836,7 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("dict", help="字典台账与保守自动匹配（list/info/index/match）")
     dc = c.add_subparsers(dest="dict_cmd", required=True)
 
-    dsub = dc.add_parser("list", help="列出台账中的全部字典（默认 69 份）")
+    dsub = dc.add_parser("list", help="列出台账中的全部字典（默认 70 份）")
     dsub.add_argument("--json", default=None, help="导出完整台账 JSON")
     dsub.add_argument("--refresh", action="store_true", help="重新扫描字典目录生成台账")
     dsub.add_argument("--out", default=None, help="--refresh 时台账输出路径")

@@ -517,7 +517,7 @@ def main():
     P1176 = os.path.join(GB, "GBT 1176_2013_铸造铜及铜合金.pdf")
     reg_test = os.path.join(tmp, "dict_registry_test.json")
     reg = dictdb.build_registry(out_path=reg_test)
-    check("台账扫描到 69 份字典", reg["count"] == 69, str(reg["count"]))
+    check("台账扫描到 70 份字典", reg["count"] == 70, str(reg["count"]))
     e1174 = reg["dictionaries"]["glyph_dict_fz_1174"]
     import hashlib as _hl
     real_sha = _hl.sha256(open(os.path.join(DATA_DIR, "glyph_dict_fz_1174.json"), "rb").read()).hexdigest()

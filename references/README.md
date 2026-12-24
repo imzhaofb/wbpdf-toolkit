@@ -106,7 +106,7 @@ python -m wbpdf.cli drawing "图纸.pdf" --pages 1 --json d.json --overlay d.png
 python -m wbpdf.cli drawing "零件.dxf" --json dxf.json --overlay dxf.png
 python -m wbpdf.cli drawing "零件.dwg" --json dwg.json
 
-# 10) 字典台账与保守自动匹配（v1.7.0）：69 份标准字典，不再靠文件名猜
+# 10) 字典台账与保守自动匹配（v1.7.0）：70 份标准字典，不再靠文件名猜
 python -m wbpdf.cli dict list [--json out.json] [--refresh]
 python -m wbpdf.cli dict info glyph_dict_fz_1174
 python -m wbpdf.cli dict index [--out data/dict_hash_index.json.gz]
@@ -119,7 +119,7 @@ python -m wbpdf.cli table "文件.pdf" --dict auto --page 12 --csv t.csv
 （overlap≥30、observed_coverage≥0.95、margin≥0.05、目标为 FZ 页），否则退出码 2 并输出
 top5 候选与未采纳原因；低置信绝不静默采用，可从候选复制显式 `--dict <路径>`。
 显式 `--dict <路径>` 行为完全不变。台账 `data/dict_registry.json` 为派生文件，
-来源 PDF 路径标"待补"、维护人标"待人工核对"，不修改 69 份源字典，全程不联网。
+来源 PDF 路径标"待补"、维护人标"待人工核对"，不修改 70 份源字典，全程不联网。
 `dict match` 不采纳时返回码 2。阈值 margin 由初值 0.10 经样张校准为 0.05
 （1175 p5 正确字典 margin=0.0534，照搬 0.10 会误拒）。任务 B（ASM 101 值审计）暂缓。
 
@@ -156,7 +156,7 @@ print(report.kind, report.pages_read)
 - `wbpdf/readwrite.py` 读写编辑工作流与安全写回
 - `wbpdf/cli.py` 命令行入口
 - `data/glyph_dict_fzbookmaker.json` 已固化的 21 字形字典（来自 GB/T 150.2-2024 认读）
-- `data/glyph_dict_*.json` 实测 69 份标准专用字形字典（台账见 `data/dict_registry.json`）
+- `data/glyph_dict_*.json` 实测 70 份标准专用字形字典（台账见 `data/dict_registry.json`）
 - `tests/` 自动化测试
 
 ## 路径说明

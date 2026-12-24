@@ -103,10 +103,10 @@ python -m wbpdf.cli dict-check data/glyph_dict_fzbookmaker.json
 python -m wbpdf.cli build-dict "文件.pdf" --start 31 --end 57 --out skeleton.json
 ```
 
-**字典台账与自动匹配（v1.7.0，任务 A）**：库内现有 **69 份**标准专用字典，不再靠文件名猜用哪份。`dict` 子命令登记台账并做**保守自动匹配**——只在唯一高置信时采纳，否则非零退出并列候选，绝不静默采用低置信字典。
+**字典台账与自动匹配（v1.7.0，任务 A）**：库内现有 **70 份**标准专用字典，不再靠文件名猜用哪份。`dict` 子命令登记台账并做**保守自动匹配**——只在唯一高置信时采纳，否则非零退出并列候选，绝不静默采用低置信字典。
 
 ```bash
-python -m wbpdf.cli dict list [--json out.json] [--refresh]   # 列出 69 份字典台账
+python -m wbpdf.cli dict list [--json out.json] [--refresh]   # 列出 70 份字典台账
 python -m wbpdf.cli dict info glyph_dict_fz_1174              # 查单份：sha256/标准号/数字模式/页数声明/维护状态
 python -m wbpdf.cli dict index [--out data/dict_hash_index.json.gz]  # 哈希倒排索引（可选）
 python -m wbpdf.cli dict match "文件.pdf" [--pages 10-12] [--json report.json]  # 匹配；不采纳返回码 2
@@ -119,7 +119,7 @@ python -m wbpdf.cli find "文件.pdf" "关键词" --dict auto ...
 python -m wbpdf.cli audit "文件.pdf" "库.csv" --dict auto ...   # 关键列/值列参数照旧
 ```
 
-台账 `scripts/data/dict_registry.json` 为旁路派生文件，含 sha256 + mtime + 标准号 + 字符/哈希数 + 数字模式；来源 PDF 路径无用户映射时写"待补"，维护人/复核人写"待人工核对"，不臆造、不修改 69 份源字典。
+台账 `scripts/data/dict_registry.json` 为旁路派生文件，含 sha256 + mtime + 标准号 + 字符/哈希数 + 数字模式；来源 PDF 路径无用户映射时写"待补"，维护人/复核人写"待人工核对"，不臆造、不修改 70 份源字典。
 
 **匹配判据与保守阈值**（依据 CFF 轮廓哈希重叠，样张校准值）：从 FZ 页抽观测哈希集合 `O`，对每份字典算 `overlap=|O∩D|`、`observed_coverage=|O∩D|/|O|`、`dict_coverage=|O∩D|/|D|`、`margin=top1.obs_cov−top2.obs_cov`。自动采纳须**同时**满足 `overlap≥30`、`observed_coverage≥0.95`、`margin≥0.05`，且目标页确为 FZ 字形页。校准说明：plan 建议 margin 初值 0.10，实测 1175 p5 正确字典 obs_cov=1.0、次优 0.9466（margin=0.0534），照搬 0.10 会误拒正确字典，故下调至 0.05；正确字典在 1174/1175/1176 全本与页范围共 6 组样张 obs_cov 恒为 1.0。非 FZ 页、小字形页、跨标准共享轮廓疑似的，均非零退出并列 top5 候选与原因，用户可从候选复制显式 `--dict`。`dict list/info/match` 全程不联网。
 
@@ -369,7 +369,7 @@ python tests/test_v2.py       # 50 项 v2.0 新增回归（路由 / rag 门禁 /
 
 ## 1.7.0 更新记录（2026-12-16）
 
-- 任务 A：字典台账与保守自动匹配。`wbpdf/dictdb.py` 新增 `build_registry/load_registry/dict_info/index_hashes/match_pdf/match_report`；`scripts/data/dict_registry.json` 登记实测 69 份字典的 sha256+mtime+标准号+字符/哈希数+数字模式+维护状态，来源 PDF 路径标"待补"、维护人标"待人工核对"，不修改源字典。
+- 任务 A：字典台账与保守自动匹配。`wbpdf/dictdb.py` 新增 `build_registry/load_registry/dict_info/index_hashes/match_pdf/match_report`；`scripts/data/dict_registry.json` 登记实测 70 份字典的 sha256+mtime+标准号+字符/哈希数+数字模式+维护状态，来源 PDF 路径标"待补"、维护人标"待人工核对"，不修改源字典。
 - CLI 新增 `dict list/info/index/match`；`table/read/dump/find/audit` 支持 `--dict auto`（显式路径行为不变）。auto 仅在唯一高置信（overlap≥30、obs_cov≥0.95、margin≥0.05、目标为 FZ 页）时采纳，否则退出码 2 并列 top5 候选与原因，绝不静默采用低置信字典。
 - 阈值 margin 由 plan 初值 0.10 经样张校准为 0.05（1175 p5 正确字典 margin=0.0534，照搬初值会误拒）；校准依据与铁律写在本文件与上文字段说明中。
 - 验收：1174/1175/1176 全本及 p10–12/p5/p5–7 页范围 auto 均选中对应字典；auto 与显式字典的表格 JSON 逐页一致；非 FZ 文本页与不满足阈值场景均非零退出；回归从 70 项扩到 85 项，全部通过。
